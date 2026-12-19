@@ -1,0 +1,9 @@
+version: "0.2.0"
+description: A GNSS receiver on a UART as an event source (NMEA, PPS, SkyTraq configuration)
+license: GPL-3.0-or-later
+maintainers:
+  - "Hervey Wilson"
+dependencies:
+  idf: ">=6.1"
+  esp32sys:
+    path: ../esp32sys

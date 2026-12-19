@@ -1,0 +1,9 @@
+version: "0.2.0"
+description: C++ wrapper for NimBLE's host, GAP and GATT server, with a peripheral role (requires CONFIG_BT_NIMBLE_ENABLED)
+license: GPL-3.0-or-later
+maintainers:
+  - "Hervey Wilson"
+dependencies:
+  idf: ">=6.1"
+  esp32sys:
+    path: ../esp32sys

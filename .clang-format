@@ -1,0 +1,54 @@
+---
+# Microsoft style (built into clang-format: Allman braces, 4-space indent),
+# with these differences. Uses option spellings that ESP-IDF's clang-format 21
+# also accepts; check with it before using newer ones.
+BasedOnStyle: Microsoft
+Language: Cpp
+
+# Spacing
+PointerAlignment: Left
+SpacesInParens: Custom
+SpacesInParensOptions:
+  InConditionalStatements: true
+  Other: true
+
+# Alignment
+AlignConsecutiveAssignments: true
+AlignConsecutiveDeclarations: true
+AlignEscapedNewlines: Left
+
+# Braces: also on their own lines for lambdas, case labels and unions
+BraceWrapping:
+  AfterCaseLabel: true
+  AfterUnion: true
+  BeforeLambdaBody: true
+AllowShortLambdasOnASingleLine: None
+AllowShortEnumsOnASingleLine: true
+IndentCaseLabels: true
+
+# Line breaking: no line limit; arguments and parameters one per line when
+# they don't fit on one
+ColumnLimit: 0
+AllowAllParametersOfDeclarationOnNextLine: false
+BinPackArguments: false
+BinPackParameters: false
+PackConstructorInitializers: NextLine
+BreakTemplateDeclarations: Yes
+PenaltyBreakBeforeFirstCallParameter: 1
+PenaltyReturnTypeOnItsOwnLine: 300
+KeepEmptyLines:
+  AtStartOfBlock: false
+
+# Braced lists: spaces inside the braces, like a function call's parentheses
+Cpp11BracedListStyle: false
+
+# Includes: grouped <*.h>, then <...>, then "..."; not re-sorted
+SortIncludes: false
+IncludeCategories:
+  - Regex:    '^<.*\.h>'
+    Priority: 1
+  - Regex:    '^<.*'
+    Priority: 2
+  - Regex:    '.*'
+    Priority: 3
+...

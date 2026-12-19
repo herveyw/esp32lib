@@ -1,0 +1,28 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 22,
+    "patch": 1
+  },
+  "configurePresets": [
+    {
+      "name": "esp32s3",
+      "displayName": "ESP32-S3",
+      "binaryDir": "build/esp32s3",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32s3",
+        "SDKCONFIG": "${sourceDir}/build/esp32s3/sdkconfig"
+      }
+    },
+    {
+      "name": "esp32",
+      "displayName": "ESP32",
+      "binaryDir": "build/esp32",
+      "cacheVariables": {
+        "IDF_TARGET": "esp32",
+        "SDKCONFIG": "${sourceDir}/build/esp32/sdkconfig"
+      }
+    }
+  ]
+}

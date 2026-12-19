@@ -1,0 +1,16 @@
+# Unit test app: keep the sources, ignore generated build output
+# (each preset's sdkconfig lives in its build directory)
+test_app/build
+test_app/dependencies.lock
+test_app/managed_components
+
+# esp32gnss's host build (GoogleTest) and editor state
+esp32gnss/host/build/*
+esp32gnss/cmake_scripts/
+.cache/*
+
+# Python bytecode (from importing run_tests.py)
+__pycache__/
+
+# Datasheets: downloaded locally for reading, linked by URL in the docs
+*.pdf

@@ -1,0 +1,9 @@
+version: "0.4.0"
+description: C++ wrapper for the ESP-IDF TWAI (CAN) on-chip driver
+license: GPL-3.0-or-later
+maintainers:
+  - "Hervey Wilson"
+dependencies:
+  idf: ">=6.1"
+  esp32sys:
+    path: ../esp32sys

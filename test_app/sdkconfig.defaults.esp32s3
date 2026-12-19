@@ -1,0 +1,6 @@
+# Applied by ESP-IDF on top of sdkconfig.defaults when the target is esp32s3.
+
+# The board is connected through the ESP32-S3's native USB port. The test
+# runner sends menu commands over it, and the secondary console is output-only,
+# so USB_SERIAL_JTAG must be the primary console.
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y

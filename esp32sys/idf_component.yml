@@ -1,0 +1,11 @@
+version: "0.3.0"
+description: C++ RAII wrappers for FreeRTOS primitives (Task, Mutex, LockGuard, Queue, EventDispatcher)
+license: GPL-3.0-or-later
+maintainers:
+  - "Hervey Wilson"
+dependencies:
+  idf: ">=6.1"
+  cppcore:
+    git: https://github.com/herveyw/cppcore.git
+    version: v1.1.0
+

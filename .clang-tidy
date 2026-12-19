@@ -1,0 +1,85 @@
+# clang-tidy checks. clangd runs them as editor diagnostics (except
+# clang-analyzer-*, which only the command line runs).
+#
+# Checks left out on purpose, because they conflict with the code's rules:
+#   bugprone-assignment-in-if-condition: `if ( ( error = f() ) != ESP_OK )` is
+#     the error-handling idiom; -Wparentheses already catches the real bug.
+#   bugprone-branch-clone: decoding switches map several raw values to one
+#     result, and ESP-IDF's ISR and task critical-section macros expand alike.
+#   bugprone-easily-swappable-parameters: most driver calls take several ints.
+#   cppcoreguidelines-special-member-functions: classes delete copying only;
+#     deleted copy operations already suppress the implicit moves.
+#   misc-unused-parameters: callbacks have signatures fixed by ESP-IDF.
+#   performance-enum-size: payload enums are sized to the wire format.
+#   readability-redundant-member-init: every Configuration member has an
+#     explicit default, even `= {}`.
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-assignment-in-if-condition,
+  -bugprone-branch-clone,
+  -bugprone-easily-swappable-parameters,
+  clang-analyzer-*,
+  concurrency-mt-unsafe,
+  cppcoreguidelines-missing-std-forward,
+  cppcoreguidelines-prefer-member-initializer,
+  cppcoreguidelines-rvalue-reference-param-not-moved,
+  cppcoreguidelines-slicing,
+  cppcoreguidelines-virtual-class-destructor,
+  misc-misplaced-const,
+  misc-redundant-expression,
+  misc-unused-alias-decls,
+  misc-unused-using-decls,
+  misc-uniqueptr-reset-release,
+  modernize-redundant-void-arg,
+  modernize-use-bool-literals,
+  modernize-use-equals-default,
+  modernize-use-equals-delete,
+  modernize-use-nullptr,
+  modernize-use-override,
+  modernize-use-using,
+  performance-*,
+  -performance-enum-size,
+  readability-container-size-empty,
+  readability-identifier-naming,
+  readability-make-member-function-const,
+  readability-misleading-indentation,
+  readability-redundant-*,
+  -readability-redundant-member-init,
+  readability-static-definition-in-anonymous-namespace
+
+# Report only this project's headers, not ESP-IDF's or the build's.
+HeaderFilterRegex: '.*/esp32lib/.*'
+ExcludeHeaderFilterRegex: '.*/(build|managed_components)/.*'
+
+CheckOptions:
+  modernize-use-override.IgnoreDestructors: true
+
+  # Naming: types, enum values and class constants in CamelCase; functions,
+  # variables and members in lower_case, with `_` before private and
+  # protected members. Other constants may use either case.
+  readability-identifier-naming.ClassCase: CamelCase
+  readability-identifier-naming.ClassConstantCase: CamelCase
+  readability-identifier-naming.ConstexprVariableCase: aNy_CasE
+  readability-identifier-naming.EnumCase: CamelCase
+  readability-identifier-naming.EnumConstantCase: CamelCase
+  readability-identifier-naming.FunctionCase: lower_case
+  readability-identifier-naming.GlobalConstantCase: aNy_CasE
+  readability-identifier-naming.LocalConstantCase: aNy_CasE
+  readability-identifier-naming.MethodCase: lower_case
+  readability-identifier-naming.NamespaceCase: lower_case
+  readability-identifier-naming.ParameterCase: lower_case
+  readability-identifier-naming.PrivateMemberCase: lower_case
+  readability-identifier-naming.PrivateMemberPrefix: _
+  readability-identifier-naming.ProtectedMemberCase: lower_case
+  readability-identifier-naming.ProtectedMemberPrefix: _
+  readability-identifier-naming.PublicMemberCase: lower_case
+  readability-identifier-naming.StaticConstantCase: aNy_CasE
+  readability-identifier-naming.StructCase: CamelCase
+  readability-identifier-naming.TemplateParameterCase: CamelCase
+  readability-identifier-naming.TypeAliasCase: CamelCase
+  readability-identifier-naming.TypedefCase: CamelCase
+  readability-identifier-naming.UnionCase: CamelCase
+  readability-identifier-naming.VariableCase: lower_case
+  # The ESP_LOG* tag
+  readability-identifier-naming.VariableIgnoredRegexp: '^TAG$'

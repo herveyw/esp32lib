@@ -1,0 +1,22 @@
+CONFIG_ESP_INT_WDT=n
+CONFIG_ESP_TASK_WDT=n
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+
+# Deliberately the 100 Hz default (applications use 1000): exposes code that
+# assumes a tick rate.
+CONFIG_FREERTOS_HZ=100
+
+# Run-time checks of Heap and Stack
+CONFIG_HEAP_POISONING_COMPREHENSIVE=y
+CONFIG_COMPILER_STACK_CHECK_MODE_STRONG=y
+CONFIG_COMPILER_STACK_CHECK=y
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=16000
+
+CONFIG_UNITY_ENABLE_BACKTRACE_ON_FAIL=y
+CONFIG_UNITY_ENABLE_64BIT=y
+
+# esp32ble needs NimBLE, and its connection reattempt must be off (an #error
+# checks it). Nothing else in the app uses Bluetooth.
+CONFIG_BT_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLED=y
+CONFIG_BT_NIMBLE_ENABLE_CONN_REATTEMPT=n
